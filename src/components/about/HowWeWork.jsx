@@ -151,7 +151,7 @@ export default function HowWeWork() {
                   style={{
                     width: `calc((100% - ${(perView - 1) * GAP}px) / ${perView})`,
                   }}
-                  className={`relative flex min-h-75 shrink-0 cursor-pointer flex-col overflow-hidden rounded-[3px] border px-6 pb-6 pt-7 transition-colors duration-300 md:min-h-72 ${
+                  className={`relative flex min-h-75 shrink-0 cursor-pointer flex-col overflow-hidden rounded-btn border px-6 pb-6 pt-7 transition-colors duration-300 md:min-h-72 ${
                     on
                       ? "border-gold/40 bg-[#13202f]"
                       : "border-line bg-bg2 hover:border-gold/15 hover:bg-[#111c27]"
@@ -206,7 +206,7 @@ export default function HowWeWork() {
 
       {/* DETAIL PANEL */}
       <div className={wide}>
-        <div className="mt-8 rounded-[3px] border border-line border-t-2 border-t-gold bg-bg3 px-4 py-6 md:px-10 md:py-8">
+        <div className="mt-8 rounded-btn border border-line border-t-2 border-t-gold bg-bg3 px-4 py-6 md:px-10 md:py-8">
           <div key={active} className="grid gap-6 md:grid-cols-2 md:gap-10">
             <div>
               <div className="mb-3 text-[0.56rem] font-semibold uppercase tracking-[0.28em] text-gold">

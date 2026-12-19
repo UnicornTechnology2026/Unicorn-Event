@@ -53,7 +53,7 @@ export default function Credentials() {
           <a
             href="/assets/document/UNICORN_CREDENTIALS.pdf"
             download="Unicorn-Events-Credentials.pdf"
-            className="inline-flex shrink-0 items-center gap-2.5 rounded-[3px] bg-gold px-9 py-3.5 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-bg transition hover:bg-gold2 max-[720px]:w-full max-[720px]:justify-center"
+            className="inline-flex shrink-0 items-center gap-2.5 rounded-btn bg-gold px-9 py-3.5 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-bg transition hover:bg-gold2 max-[720px]:w-full max-[720px]:justify-center"
           >
             <svg
               viewBox="0 0 24 24"

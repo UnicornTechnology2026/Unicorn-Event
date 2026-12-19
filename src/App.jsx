@@ -3,7 +3,7 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
 import Home from "./pages/Home";
-import Contact from "./pages/Contact";
+import ContactPage from "./pages/ContactPage";
 import About from "./pages/About";
 import TeamPage from "./pages/TeamPage";
 import DirectorPage from "./pages/DirectorPage";
@@ -26,7 +26,7 @@ export default function App() {
           <Route path="/team" element={<TeamPage />} />
           <Route path="/careers" element={<PageStub title="Careers" />} />
           <Route path="/portfolio" element={<PageStub title="Portfolio" />} />
-          <Route path="/contact" element={<Contact />} />
+          <Route path="/contact" element={<ContactPage />} />
           <Route path="/director" element={<DirectorPage />} />
           <Route
             path="/terms"
@@ -39,7 +39,6 @@ export default function App() {
           <Route path="*" element={<PageStub title="Page not found" />} />
         </Routes>
       </main>
-      <Footer />
     </>
   );
 }

@@ -105,7 +105,7 @@ export default function Footer({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={s.label}
-                className="flex h-9 w-9 items-center justify-center rounded-[3px] border border-line text-fg2 transition-colors hover:border-gold hover:text-gold"
+                className="flex h-9 w-9 items-center justify-center rounded-btn border border-line text-fg2 transition-colors hover:border-gold hover:text-gold"
               >
                 {s.icon}
               </a>

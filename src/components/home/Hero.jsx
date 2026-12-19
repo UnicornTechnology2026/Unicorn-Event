@@ -79,13 +79,13 @@ export default function Hero() {
         <div className="pointer-events-auto flex flex-wrap justify-center gap-4">
           <Link
             to="/services#panel-events"
-            className="cursor-pointer rounded-[3px] bg-gold px-9 py-3.5 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-bg transition hover:bg-gold2"
+            className="cursor-pointer rounded-btn bg-gold px-9 py-3.5 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-bg transition hover:bg-gold2"
           >
             Explore Our Work
           </Link>
           <Link
             to="/contact"
-            className="cursor-pointer rounded-[3px] border border-white/35 px-9 py-3.5 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-fg transition hover:border-gold hover:text-gold"
+            className="cursor-pointer rounded-btn border border-white/35 px-9 py-3.5 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-fg transition hover:border-gold hover:text-gold"
           >
             Get In Touch
           </Link>
