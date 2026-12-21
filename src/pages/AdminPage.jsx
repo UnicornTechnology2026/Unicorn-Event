@@ -3,10 +3,12 @@ import { supabase } from "../lib/supabase";
 import { typeMap } from "./CareersPage";
 
 const input =
-  "w-full rounded border border-white/15 bg-white/5 px-3 py-2 text-sm text-white";
+  "w-full rounded-md border border-white/10 bg-[#0f1115] px-3.5 py-2.5 text-sm text-white outline-none focus:border-[#d4a017] focus:ring-2 focus:ring-[#d4a017]/30";
 const btn =
-  "rounded bg-[#d4a017] px-4 py-2 text-sm font-semibold text-black disabled:opacity-50";
-const card = "rounded-lg border border-white/10 bg-white/5 p-4";
+  "rounded-md bg-[#d4a017] px-5 py-2.5 text-sm font-semibold text-black hover:bg-[#e8b62a] disabled:opacity-50";
+const ghost =
+  "rounded-md border border-white/15 px-3 py-1.5 text-xs text-white/80 hover:border-[#d4a017]";
+const card = "rounded-xl border border-white/10 bg-[#171a21]";
 
 // [column, label, kind, required]
 const TABS = {
@@ -116,12 +118,24 @@ function Panel({ table }) {
     else load();
   };
 
+  const photos = table === "portfolio_items" || table === "team_members";
+  const wide = (kind) => kind === "area" || kind === "image" || kind === "list";
+
   return (
-    <div className="grid gap-4">
+    <div className="grid gap-6">
       {fields && (
-        <form onSubmit={save} className={`${card} grid gap-3 sm:grid-cols-2`}>
+        <form
+          onSubmit={save}
+          className={`${card} grid gap-4 p-6 sm:grid-cols-2`}
+        >
+          <h3 className="font-serif text-lg sm:col-span-2">
+            {form.id ? "Edit entry" : "Add new"}
+          </h3>
           {fields.map(([k, label, kind]) => (
-            <label key={k} className="grid gap-1 text-xs text-white/70">
+            <label
+              key={k}
+              className={`grid content-start gap-1.5 text-sm text-white/60 ${wide(kind) ? "sm:col-span-2" : ""}`}
+            >
               {label}
               {Array.isArray(kind) ? (
                 <select
@@ -129,18 +143,16 @@ function Panel({ table }) {
                   value={form[k] ?? ""}
                   onChange={(e) => set(k, e.target.value)}
                 >
-                  <option value="" className="text-black">
-                    Select…
-                  </option>
+                  <option value="">Select…</option>
                   {kind.map(([v, t]) => (
-                    <option key={v} value={v} className="text-black">
+                    <option key={v} value={v}>
                       {t}
                     </option>
                   ))}
                 </select>
               ) : kind === "area" ? (
                 <textarea
-                  rows={3}
+                  rows={4}
                   className={input}
                   value={form[k] ?? ""}
                   onChange={(e) => set(k, e.target.value)}
@@ -148,7 +160,7 @@ function Panel({ table }) {
               ) : kind === "check" ? (
                 <input
                   type="checkbox"
-                  className="size-5"
+                  className="size-5 accent-[#d4a017]"
                   checked={!!form[k]}
                   onChange={(e) => set(k, e.target.checked)}
                 />
@@ -156,7 +168,7 @@ function Panel({ table }) {
                 <input
                   type="file"
                   accept="image/*"
-                  className={input}
+                  className={`${input} border-dashed file:mr-3 file:rounded file:border-0 file:bg-[#d4a017] file:px-3 file:py-1 file:text-black`}
                   onChange={(e) => set(k, e.target.files[0] ?? form[k])}
                 />
               ) : (
@@ -170,65 +182,92 @@ function Panel({ table }) {
           ))}
           <div className="flex gap-3 sm:col-span-2">
             <button className={btn} disabled={busy}>
-              {busy ? "Saving…" : form.id ? "Update" : "Add"}
+              {busy ? "Saving…" : form.id ? "Save changes" : "Add"}
             </button>
             {form.id && (
-              <button type="button" onClick={() => setForm({})}>
+              <button
+                type="button"
+                className={ghost}
+                onClick={() => setForm({})}
+              >
                 Cancel
               </button>
             )}
           </div>
         </form>
       )}
-      {msg && <p className="text-sm text-white/60">{msg}</p>}
-      {rows.map((r) => (
-        <article
-          key={r.id}
-          className={`${card} flex flex-wrap items-start gap-4`}
-        >
-          {(r.src || r.image) && (
-            <img
-              src={r.src || r.image}
-              alt=""
-              className="size-20 rounded object-cover"
-            />
-          )}
-          <div className="min-w-0 flex-1 text-sm wrap-break-words">
-            {r.data ? (
-              Object.entries(r.data).map(([k, v]) => (
-                <p key={k}>
-                  <span className="capitalize text-[#d4a017]">
-                    {k.replaceAll("_", " ")}:
-                  </span>{" "}
-                  {String(v)}
-                </p>
-              ))
-            ) : (
-              <p>
-                <b>{r.title || r.name || r.category}</b>{" "}
-                {r.dept || r.role || r.alt}
-              </p>
-            )}
-            <p className="text-xs text-white/40">
-              {new Date(r.created_at).toLocaleString("en-IN")}
-            </p>
-          </div>
-          {fields && (
-            <button
-              onClick={() => setForm({ ...r, skills: r.skills?.join(", ") })}
-              className="text-sm text-[#d4a017]"
-            >
-              Edit
-            </button>
-          )}
-          <button
-            onClick={() => confirm("Delete this entry?") && remove(r.id)}
-            className="text-sm text-red-400"
+      {msg && (
+        <p role="status" className={`${card} p-4 text-sm text-white/70`}>
+          {msg}
+        </p>
+      )}
+      <div
+        className={
+          photos ? "grid gap-4 sm:grid-cols-2 lg:grid-cols-3" : "grid gap-4"
+        }
+      >
+        {rows.map((r) => (
+          <article
+            key={r.id}
+            className={`${card} flex flex-col overflow-hidden`}
           >
-            Delete
-          </button>
-        </article>
-      ))}
+            {(r.src || r.image) && (
+              <img
+                src={r.src || r.image}
+                alt=""
+                className="aspect-4/3 w-full object-cover object-top"
+              />
+            )}
+            <div className="flex-1 p-4 text-sm wrap-break-words">
+              {r.data ? (
+                <dl className="grid gap-3 sm:grid-cols-2">
+                  {Object.entries(r.data).map(([k, v]) => (
+                    <div key={k}>
+                      <dt className="text-xs capitalize text-white/45">
+                        {k.replaceAll("_", " ")}
+                      </dt>
+                      <dd>{String(v)}</dd>
+                    </div>
+                  ))}
+                </dl>
+              ) : (
+                <>
+                  <h4 className="font-serif text-base">
+                    {r.title || r.name || r.category}
+                  </h4>
+                  <p className="text-[#d4a017]">{r.dept || r.role || r.alt}</p>
+                </>
+              )}
+            </div>
+            <div className="flex items-center gap-2 border-t border-white/10 px-4 py-3">
+              <span className="mr-auto text-xs text-white/40">
+                {new Date(r.created_at).toLocaleDateString("en-IN", {
+                  day: "numeric",
+                  month: "short",
+                  year: "numeric",
+                })}
+              </span>
+              {fields && (
+                <button
+                  className={ghost}
+                  onClick={() => {
+                    setForm({ ...r, skills: r.skills?.join(", ") });
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                  }}
+                >
+                  Edit
+                </button>
+              )}
+              <button
+                className={`${ghost} text-red-400`}
+                onClick={() => confirm("Delete this entry?") && remove(r.id)}
+              >
+                Delete
+              </button>
+            </div>
+          </article>
+        ))}
+      </div>
     </div>
   );
 }
@@ -237,6 +276,7 @@ export default function AdminPage() {
   const [ok, setOk] = useState(false);
   const [tab, setTab] = useState("job_openings");
   const [error, setError] = useState("");
+  const [show, setShow] = useState(false);
 
   const check = async () => {
     const {
@@ -265,35 +305,80 @@ export default function AdminPage() {
 
   if (!ok)
     return (
-      <section className="flex min-h-screen items-center justify-center bg-[#0f1115] px-5 text-white">
-        <form onSubmit={login} className={`${card} grid w-full max-w-sm gap-3`}>
-          <h1 className="text-xl font-bold">Admin Login</h1>
-          <input
-            name="email"
-            type="email"
-            required
-            placeholder="Email"
-            className={input}
-          />
-          <input
-            name="password"
-            type="password"
-            required
-            placeholder="Password"
-            className={input}
-          />
-          <button className={btn}>Sign in</button>
-          {error && <p className="text-sm text-red-400">{error}</p>}
-        </form>
+      <section className="grid min-h-screen bg-[#0f1115] text-white scheme-dark md:grid-cols-2">
+        <div className="hidden flex-col justify-end border-r-4 border-[#d4a017] bg-[radial-gradient(circle_at_30%_20%,#3a2d0b,#0f1115_65%)] p-14 md:flex">
+          <h1 className="font-serif text-6xl font-bold leading-tight">
+            Unicorn
+            <br />
+            Events
+          </h1>
+          <p className="mt-4 max-w-sm text-white/60">
+            Manage job openings, photos, your team and client enquiries.
+          </p>
+        </div>
+        <div className="flex items-center justify-center p-6">
+          <form onSubmit={login} className="grid w-full max-w-sm gap-4">
+            <h2 className="font-serif text-3xl">Admin sign in</h2>
+            <label className="grid gap-1.5 text-sm text-white/60">
+              Email
+              <input
+                name="email"
+                type="email"
+                autoComplete="username"
+                required
+                className={input}
+              />
+            </label>
+            <label className="grid gap-1.5 text-sm text-white/60">
+              Password
+              <input
+                name="password"
+                type={show ? "text" : "password"}
+                autoComplete="current-password"
+                required
+                className={input}
+              />
+            </label>
+            <label className="flex items-center gap-2 text-sm text-white/60">
+              <input
+                type="checkbox"
+                className="accent-[#d4a017]"
+                onChange={(e) => setShow(e.target.checked)}
+              />
+              Show password
+            </label>
+            <button className={btn}>Sign in</button>
+            {error && (
+              <p role="alert" className="text-sm text-red-400">
+                {error}
+              </p>
+            )}
+          </form>
+        </div>
       </section>
     );
 
   return (
-    <section className="min-h-screen bg-[#0f1115] px-4 py-8 text-white">
-      <div className="mx-auto max-w-4xl">
-        <div className="mb-6 flex justify-between">
-          <h1 className="text-2xl font-bold">Unicorn Events Admin</h1>
+    <div className="min-h-screen bg-[#0f1115] text-white scheme-dark md:flex">
+      <aside className="flex flex-col gap-4 border-b border-white/10 bg-[#171a21] p-4 md:sticky md:top-0 md:h-screen md:w-60 md:border-b-0 md:border-r">
+        <p className="font-serif text-xl font-bold">Unicorn Events</p>
+        <nav className="flex gap-1 overflow-x-auto md:flex-col">
+          {Object.entries(TABS).map(([k, t]) => (
+            <button
+              key={k}
+              onClick={() => setTab(k)}
+              className={`whitespace-nowrap rounded-md px-3 py-2.5 text-left text-sm ${tab === k ? "bg-[#d4a017] font-semibold text-black" : "text-white/70 hover:bg-white/5"}`}
+            >
+              {t.label}
+            </button>
+          ))}
+        </nav>
+        <div className="flex gap-2 md:mt-auto">
+          <a href="/" className={ghost}>
+            View website
+          </a>
           <button
+            className={ghost}
             onClick={async () => {
               await supabase.auth.signOut();
               setOk(false);
@@ -302,23 +387,13 @@ export default function AdminPage() {
             Log out
           </button>
         </div>
-        <nav className="mb-6 flex flex-wrap gap-2">
-          {Object.entries(TABS).map(([k, t]) => (
-            <button
-              key={k}
-              onClick={() => setTab(k)}
-              className={
-                tab === k
-                  ? btn
-                  : "rounded border border-white/15 px-4 py-2 text-sm"
-              }
-            >
-              {t.label}
-            </button>
-          ))}
-        </nav>
-        <Panel key={tab} table={tab} />
-      </div>
-    </section>
+      </aside>
+      <main className="min-w-0 flex-1 p-5 md:p-10">
+        <div className="mx-auto max-w-5xl">
+          <h2 className="mb-6 font-serif text-3xl">{TABS[tab].label}</h2>
+          <Panel key={tab} table={tab} />
+        </div>
+      </main>
+    </div>
   );
 }
