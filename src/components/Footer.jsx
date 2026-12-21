@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import ConsentEmbed from "./ConsentEmbed";
+import { openCookieSettings } from "../lib/consent";
 
 const stroke = {
   fill: "none",
@@ -78,7 +80,7 @@ const bottomLink =
   "text-[0.7rem] uppercase tracking-[0.1em] text-white/30 transition-colors hover:text-gold";
 
 // onPrivacyOpen / onCookieSettings: connect these to your privacy modal and cookie banner.
-export default function Footer({ onCookieSettings = () => {} }) {
+export default function Footer() {
   return (
     <footer className="border-t border-line bg-bg px-6 pb-6 pt-14 md:px-10 md:pb-8 md:pt-18">
       <div className="mx-auto mb-15 grid max-w-275 gap-8 md:grid-cols-2 md:gap-7.5 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
@@ -147,14 +149,16 @@ export default function Footer({ onCookieSettings = () => {} }) {
             Nagpur, Maharashtra – 440010
           </p>
           <div className="overflow-hidden rounded-sm border border-line">
-            <iframe
-              title="Unicorn Events office on Google Maps"
-              src={MAP_SRC}
-              className="block h-40 w-full border-0"
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
+            <ConsentEmbed label="map" className="h-40">
+              <iframe
+                title="Unicorn Events office on Google Maps"
+                src={MAP_SRC}
+                className="block h-40 w-full border-0"
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </ConsentEmbed>
             <a
               href={MAP_LINK}
               target="_blank"
@@ -186,7 +190,7 @@ export default function Footer({ onCookieSettings = () => {} }) {
           </Link>
           <button
             type="button"
-            onClick={onCookieSettings}
+            onClick={openCookieSettings}
             className={bottomLink}
           >
             Cookie settings

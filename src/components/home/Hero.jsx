@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { heroMedia } from "../../data/home";
+import ConsentEmbed from "../ConsentEmbed";
 
 export default function Hero() {
   const sectionRef = useRef(null);
@@ -47,13 +48,15 @@ export default function Hero() {
           className="absolute inset-0 z-0"
           onClick={fullscreen}
         >
-          <iframe
-            title="Unicorn Events showreel"
-            className="mt-20 h-[90%] w-full border-0"
-            src={`https://www.youtube.com/embed/${heroMedia.src}?autoplay=1&mute=1&loop=1&playlist=${heroMedia.src}&controls=0&rel=0`}
-            allow="autoplay; fullscreen"
-            allowFullScreen
-          />
+          <ConsentEmbed label="video" className="h-full">
+            <iframe
+              title="Unicorn Events showreel"
+              className="mt-20 h-[90%] w-full border-0"
+              src={`https://www.youtube.com/embed/${heroMedia.src}?autoplay=1&mute=1&loop=1&playlist=${heroMedia.src}&controls=0&rel=0`}
+              allow="autoplay; fullscreen"
+              allowFullScreen
+            />
+          </ConsentEmbed>
         </div>
       )}
 

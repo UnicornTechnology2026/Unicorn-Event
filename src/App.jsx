@@ -15,6 +15,7 @@ import CareersPage from "./pages/CareersPage";
 import PreferencesPage from "./pages/PreferencesPage";
 import TermsPage from "./pages/TermsPage";
 import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
+import CookieConsent from "./components/CookieConsent";
 import PageStub from "./pages/PageStub";
 import { useReveal } from "./hooks";
 
@@ -26,6 +27,7 @@ export default function App() {
     <>
       <ScrollToTop />
       <Navbar />
+      <CookieConsent />
       <main>
         <Routes>
           <Route path="/" element={<Home />} />
