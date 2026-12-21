@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import Footer from "../components/Footer";
+import { supabase } from "../lib/supabase";
 
 const filters = ["All", "Events", "Branding", "Activation", "Wedding"];
 
@@ -21,8 +21,15 @@ export default function PortfolioPage() {
         return res.json();
       })
       .then((data) => {
-        setItems(Array.isArray(data) ? data : (data.items ?? []));
-        setLoading(false);
+        const local = Array.isArray(data) ? data : (data.items ?? []);
+        return supabase
+          .from("portfolio_items")
+          .select("*")
+          .order("created_at", { ascending: false })
+          .then(({ data: added }) => {
+            setItems([...(added ?? []), ...local]);
+            setLoading(false);
+          });
       })
       .catch((err) => {
         if (err.name === "AbortError") return;

@@ -16,12 +16,14 @@ import PreferencesPage from "./pages/PreferencesPage";
 import TermsPage from "./pages/TermsPage";
 import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
 import CookieConsent from "./components/CookieConsent";
+import AdminPage from "./pages/AdminPage";
 import PageStub from "./pages/PageStub";
 import { useReveal } from "./hooks";
 
 export default function App() {
   const { pathname } = useLocation();
   useReveal(pathname);
+  if (pathname.startsWith("/admin")) return <AdminPage />;
 
   return (
     <>

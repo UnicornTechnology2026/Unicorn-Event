@@ -11,11 +11,13 @@ import {
   BtnGold,
   BtnOutline,
 } from "../components/TeamShared";
+import { useEffect, useState } from "react";
+import { supabase } from "../lib/supabase";
 
 /* ───────── data ─────────
    Replace with the entries that js/team.js was rendering.
    `image` is optional; initials are shown when it is missing. */
-const leaders = [
+const defaultLeaders = [
   {
     name: "Tushar Yerpude",
     role: "Asst. Manager - Operations",
@@ -95,6 +97,14 @@ const initials = (name) =>
 
 /* ───────── page ───────── */
 export default function TeamPage() {
+  const [leaders, setLeaders] = useState(defaultLeaders);
+  useEffect(() => {
+    supabase
+      .from("team_members")
+      .select("*")
+      .order("created_at", { ascending: false })
+      .then(({ data }) => data?.length && setLeaders(data));
+  }, []);
   return (
     <>
       <Navbar />

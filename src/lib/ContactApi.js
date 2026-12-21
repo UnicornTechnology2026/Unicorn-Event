@@ -4,6 +4,13 @@
  * or paste your original api.js / consent.js and I will port them exactly.
  */
 
+import { supabase } from "./supabase";
+
+async function save(table, data) {
+  const { error } = await supabase.from(table).insert({ data });
+  if (error) throw error;
+}
+
 const BASE_URL = import.meta.env.VITE_API_URL ?? "/api";
 
 async function post(path, body) {
@@ -20,12 +27,12 @@ async function post(path, body) {
 }
 
 /** entries: [{ type, granted, text }] — one per consent checkbox */
-export function recordConsent({ email, phone, source, entries }) {
-  return post("/consent", { email, phone, source, entries });
+export function recordConsent(data) {
+  return save("consents", data);
 }
 
 export function sendContact(data) {
-  return post("/contact", data);
+  return save("contact_enquiries", data);
 }
 
 /**
@@ -37,13 +44,16 @@ export function submitGrievance(data) {
 }
 
 export function sendWedding(data) {
-  return post("/wedding", data);
+  return save("wedding_enquiries", data);
 }
 
 export async function getJobs() {
-  const res = await fetch(`${BASE_URL}/jobs`);
-  if (!res.ok) throw new Error(`Request failed (${res.status})`);
-  return res.json();
+  const { data, error } = await supabase
+    .from("job_openings")
+    .select("*")
+    .order("created_at", { ascending: false });
+  if (error) throw error;
+  return data;
 }
 
 export async function getConsentStatus(token) {

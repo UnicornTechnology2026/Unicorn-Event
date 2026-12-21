@@ -3,7 +3,7 @@ import { getJobs } from "../lib/ContactApi";
 
 const EMAIL = "narendra@unicornevent.com";
 
-const typeMap = {
+export const typeMap = {
   "full-time": "Full-Time",
   "part-time": "Part-Time",
   freelance: "Freelance",
