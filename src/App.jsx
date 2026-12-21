@@ -7,6 +7,7 @@ import ContactPage from "./pages/ContactPage";
 import About from "./pages/About";
 import TeamPage from "./pages/TeamPage";
 import DirectorPage from "./pages/DirectorPage";
+import GrievancePage from "./pages/GrievancePage";
 import PageStub from "./pages/PageStub";
 import { useReveal } from "./hooks";
 
@@ -32,13 +33,11 @@ export default function App() {
             path="/terms"
             element={<PageStub title="Terms & Conditions" />}
           />
-          <Route
-            path="/grievance"
-            element={<PageStub title="Grievance Officer & Complaints" />}
-          />
+          <Route path="/grievance" element={<GrievancePage />} />
           <Route path="*" element={<PageStub title="Page not found" />} />
         </Routes>
       </main>
+      <Footer />
     </>
   );
 }

@@ -27,3 +27,11 @@ export function recordConsent({ email, phone, source, entries }) {
 export function sendContact(data) {
   return post("/contact", data);
 }
+
+/**
+ * Replaces UnicornAPI.submitGrievance.
+ * Expected response: { ticket_no, ack_due, resolve_by }  (dates as ISO strings)
+ */
+export function submitGrievance(data) {
+  return post("/grievance", data);
+}
