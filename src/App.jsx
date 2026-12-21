@@ -12,6 +12,8 @@ import ServicesPage from "./pages/ServicesPage";
 import WeddingFormPage from "./pages/WeddingFormPage";
 import PortfolioPage from "./pages/PortfolioPage";
 import CareersPage from "./pages/CareersPage";
+import PreferencesPage from "./pages/PreferencesPage";
+import TermsPage from "./pages/TermsPage";
 import PageStub from "./pages/PageStub";
 import { useReveal } from "./hooks";
 
@@ -33,11 +35,9 @@ export default function App() {
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/wedding-form" element={<WeddingFormPage />} />
           <Route path="/portfolio" element={<PortfolioPage />} />
+          <Route path="/preferences" element={<PreferencesPage />} />
           <Route path="/director" element={<DirectorPage />} />
-          <Route
-            path="/terms"
-            element={<PageStub title="Terms & Conditions" />}
-          />
+          <Route path="/terms" element={<TermsPage />} />
           <Route path="/grievance" element={<GrievancePage />} />
           <Route path="*" element={<PageStub title="Page not found" />} />
         </Routes>

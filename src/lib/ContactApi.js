@@ -45,3 +45,15 @@ export async function getJobs() {
   if (!res.ok) throw new Error(`Request failed (${res.status})`);
   return res.json();
 }
+
+export async function getConsentStatus(token) {
+  const res = await fetch(
+    `${BASE_URL}/consent/status?t=${encodeURIComponent(token)}`,
+  );
+  if (!res.ok) throw new Error(`Request failed (${res.status})`);
+  return res.json();
+}
+
+export function updateConsent(data) {
+  return post("/consent/update", data);
+}

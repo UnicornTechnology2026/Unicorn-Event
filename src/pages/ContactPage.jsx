@@ -1,9 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
 import { Reveal, SectionLabel, Em } from "../components/TeamShared";
-import { recordConsent, sendContact } from "../lib/contactApi";
+import { sendContact, recordConsent } from "../lib/ContactApi";
 
 /* ───────── validation (from contact.js) ───────── */
 const nameRe = /^[A-Za-z\s'-]{2,}$/;
@@ -745,8 +744,6 @@ export default function ContactPage() {
           ))}
         </div>
       </section>
-
-      <Footer />
     </>
   );
 }
