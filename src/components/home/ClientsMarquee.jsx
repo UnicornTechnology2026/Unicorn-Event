@@ -10,12 +10,12 @@ function LogoRow({ hidden }) {
       {clients.map((c) => (
         <li
           key={c.name}
-          className="flex h-[150px] w-[230px] shrink-0 flex-col items-center justify-center gap-4 rounded-3xl border border-white/20 bg-white/5 md:h-[180px] md:w-[340px]"
+          className="flex h-37.5 w-57.5 shrink-0 flex-col items-center justify-center gap-4 rounded-3xl border border-white/20 bg-white/5 md:h-45 md:w-85"
         >
           <img
             src={c.logo}
             alt=""
-            className={`h-[70px] max-w-[170px] object-contain md:h-[92px] md:max-w-[240px] ${
+            className={`h-17.5 max-w-42.5 object-contain md:h-23 md:max-w-60] ${
               c.white ? "brightness-0 invert" : ""
             }`}
           />

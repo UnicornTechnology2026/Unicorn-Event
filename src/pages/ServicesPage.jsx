@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import Footer from "../components/Footer";
 import { services } from "../data/services";
 
 const wrap = "mx-auto max-w-300";
@@ -248,8 +247,6 @@ export default function ServicesPage() {
           </div>
         </section>
       </div>
-
-      <Footer />
     </>
   );
 }

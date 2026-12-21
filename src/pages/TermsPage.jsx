@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import Footer from "../components/Footer";
 
 const F = ({ children }) => (
   <mark className="rounded-xs bg-gold/18 px-1 text-gold">{children}</mark>
@@ -504,8 +503,6 @@ export default function TermsPage() {
           ))}
         </article>
       </div>
-
-      <Footer />
     </>
   );
 }

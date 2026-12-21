@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import Footer from "../components/Footer";
 import { getJobs } from "../lib/ContactApi";
 
 const EMAIL = "narendra@unicornevent.com";

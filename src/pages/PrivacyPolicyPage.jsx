@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import Footer from "../components/Footer";
 
 const Table = ({ head, rows }) => (
   <div className="mb-4 overflow-x-auto">

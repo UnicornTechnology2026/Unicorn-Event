@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar"; // replaces data-component="navbar"
-import Footer from "../components/Footer"; // replaces data-component="footer"
 
 /* ───────── fade-in on scroll (replaces .fade-in + main.js observer) ───────── */
 function Reveal({ children, className = "" }) {

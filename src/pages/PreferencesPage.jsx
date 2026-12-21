@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import Footer from "../components/Footer";
 import { getConsentStatus, updateConsent } from "../lib/ContactApi";
 
 const POLICY_VERSION = "1.0"; // replace with the value from your consent.js
