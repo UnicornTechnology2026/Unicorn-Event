@@ -59,3 +59,39 @@
     max-width: 100%;
   }
 }
+.brand-track {
+  animation: brand-scroll 50s linear infinite;
+}
+
+.brand-marquee:hover .brand-track {
+  animation-play-state: paused;
+}
+
+@keyframes brand-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-marquee {
+    overflow-x: auto;
+  }
+  .brand-track {
+    animation: none;
+  }
+  .brand-row[aria-hidden] {
+    display: none;
+  }
+}
+
+.animate-ticker {
+  width: max-content;
+  animation: ticker-scroll 30s linear infinite;
+}
+
+@keyframes ticker-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}

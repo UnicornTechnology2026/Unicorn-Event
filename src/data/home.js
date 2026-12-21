@@ -79,18 +79,6 @@ export const steps = [
   },
 ];
 
-// Add { name, logo: '/assets/brands/x.png' } entries
-export const clients = [
-  { name: "Client One" },
-  { name: "Client Two" },
-  { name: "Client Three" },
-  { name: "Client Four" },
-  { name: "Client Five" },
-  { name: "Client Six" },
-  { name: "Client Seven" },
-  { name: "Client Eight" },
-];
-
 export const testimonials = [
   {
     name: "Anjali Mehta",
@@ -107,4 +95,29 @@ export const testimonials = [
     initials: "SA",
     text: "Unicorn Event made our celebration truly unforgettable! Every detail was beautifully planned and perfectly executed. The team was professional, supportive, and ensured everything ran smoothly from beginning to end, making the entire experience stress-free and memorable.",
   },
+];
+
+const logo = (file) => `/assets/brandIcon/${file}`;
+
+export const clients = [
+  { name: "Pernod Ricard", logo: logo("Pernod_Ricard_logo_2019.svg.png") },
+  { name: "Allied Blenders", logo: logo("abd-logo.png") },
+  { name: "Adani", logo: logo("adani-1.png") },
+  { name: "Audi", logo: logo("audi-1.png") },
+  { name: "Bacardi", logo: logo("bacardi-1.png") },
+  { name: "Birla Gold", logo: logo("birla-1.png") },
+  { name: "CEAT", logo: logo("ceat-logo.png") },
+  { name: "Diageo", logo: logo("diageo-logo.png"), white: true },
+  { name: "Eicher", logo: logo("eicher-logo.png") },
+  { name: "ITC", logo: logo("itc-1.png") },
+  { name: "Konkan", logo: logo("konkan-1.png") },
+  { name: "Maharashtra Police", logo: logo("maha-police-2.png") },
+  { name: "Mahindra", logo: logo("mahindra-logo.png") },
+  { name: "Mercedes-Benz", logo: logo("mercedes-benz.png") },
+  { name: "Morarjee", logo: logo("morariee-logo1.png") },
+  { name: "Radio City", logo: logo("radiocity-1.png") },
+  { name: "Rio Strong", logo: logo("rio-strong-logo.png") },
+  { name: "Seagram's", logo: logo("seagrams-logo.png") },
+  { name: "Tata", logo: logo("tata-logo.png") },
+  { name: "UltraTech", logo: logo("ultratech-1.png") },
 ];
