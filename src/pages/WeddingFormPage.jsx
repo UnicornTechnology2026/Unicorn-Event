@@ -216,7 +216,12 @@ export default function WeddingFormPage() {
   );
 
   const privacy = (
-    <a href="#privacy-policy" className="text-gold underline">
+    <a
+      href="/privacy-policy"
+      target="_blank"
+      rel="noopener"
+      className="text-gold underline"
+    >
       Privacy Policy
     </a>
   );

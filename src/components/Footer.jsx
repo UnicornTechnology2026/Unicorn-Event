@@ -78,10 +78,7 @@ const bottomLink =
   "text-[0.7rem] uppercase tracking-[0.1em] text-white/30 transition-colors hover:text-gold";
 
 // onPrivacyOpen / onCookieSettings: connect these to your privacy modal and cookie banner.
-export default function Footer({
-  onPrivacyOpen = () => {},
-  onCookieSettings = () => {},
-}) {
+export default function Footer({ onCookieSettings = () => {} }) {
   return (
     <footer className="border-t border-line bg-bg px-6 pb-6 pt-14 md:px-10 md:pb-8 md:pt-18">
       <div className="mx-auto mb-15 grid max-w-275 gap-8 md:grid-cols-2 md:gap-7.5 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
@@ -181,9 +178,9 @@ export default function Footer({
           Management Pvt Ltd. All rights reserved.
         </p>
         <div className="flex flex-wrap gap-x-6 gap-y-2">
-          <button type="button" onClick={onPrivacyOpen} className={bottomLink}>
+          <Link to="/privacy-policy" className={bottomLink}>
             Privacy Policy
-          </button>
+          </Link>
           <Link to="/terms" className={bottomLink}>
             Terms &amp; Conditions
           </Link>

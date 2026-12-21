@@ -14,6 +14,7 @@ import PortfolioPage from "./pages/PortfolioPage";
 import CareersPage from "./pages/CareersPage";
 import PreferencesPage from "./pages/PreferencesPage";
 import TermsPage from "./pages/TermsPage";
+import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
 import PageStub from "./pages/PageStub";
 import { useReveal } from "./hooks";
 
@@ -39,6 +40,7 @@ export default function App() {
           <Route path="/director" element={<DirectorPage />} />
           <Route path="/terms" element={<TermsPage />} />
           <Route path="/grievance" element={<GrievancePage />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
           <Route path="*" element={<PageStub title="Page not found" />} />
         </Routes>
       </main>
