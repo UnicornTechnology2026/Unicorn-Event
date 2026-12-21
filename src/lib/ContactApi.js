@@ -39,3 +39,9 @@ export function submitGrievance(data) {
 export function sendWedding(data) {
   return post("/wedding", data);
 }
+
+export async function getJobs() {
+  const res = await fetch(`${BASE_URL}/jobs`);
+  if (!res.ok) throw new Error(`Request failed (${res.status})`);
+  return res.json();
+}
