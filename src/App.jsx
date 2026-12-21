@@ -8,6 +8,9 @@ import About from "./pages/About";
 import TeamPage from "./pages/TeamPage";
 import DirectorPage from "./pages/DirectorPage";
 import GrievancePage from "./pages/GrievancePage";
+import ServicesPage from "./pages/ServicesPage";
+import WeddingFormPage from "./pages/WeddingFormPage";
+import PortfolioPage from "./pages/PortfolioPage";
 import PageStub from "./pages/PageStub";
 import { useReveal } from "./hooks";
 
@@ -23,11 +26,12 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
-          <Route path="/services" element={<PageStub title="Services" />} />
+          <Route path="/services" element={<ServicesPage />} />
           <Route path="/team" element={<TeamPage />} />
           <Route path="/careers" element={<PageStub title="Careers" />} />
-          <Route path="/portfolio" element={<PageStub title="Portfolio" />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/wedding-form" element={<WeddingFormPage />} />
+          <Route path="/portfolio" element={<PortfolioPage />} />
           <Route path="/director" element={<DirectorPage />} />
           <Route
             path="/terms"

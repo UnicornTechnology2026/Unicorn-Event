@@ -35,3 +35,7 @@ export function sendContact(data) {
 export function submitGrievance(data) {
   return post("/grievance", data);
 }
+
+export function sendWedding(data) {
+  return post("/wedding", data);
+}
