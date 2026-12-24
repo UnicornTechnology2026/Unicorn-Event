@@ -99,7 +99,7 @@ export default function HowWeWork() {
                 type="button"
                 onClick={() => go(i)}
                 aria-label={`Go to ${s.label}`}
-                className="group flex shrink-0 flex-col items-center gap-1.5"
+                className="group flex shrink-0 flex-col items-center gap-1.5 cursor-pointer"
               >
                 <span
                   className={`h-3 w-3 rounded-full border-2 transition-all duration-300 md:h-4 md:w-4 ${

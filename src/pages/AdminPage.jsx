@@ -50,6 +50,7 @@ const TABS = {
   },
   contact_enquiries: { label: "Contact enquiries" },
   wedding_enquiries: { label: "Wedding forms" },
+  hero_video: { label: "Hero video" },
 };
 
 async function upload(file) {
@@ -272,6 +273,71 @@ function Panel({ table }) {
   );
 }
 
+function HeroVideoPanel() {
+  const [link, setLink] = useState("");
+  const [saved, setSaved] = useState("");
+  const [msg, setMsg] = useState("");
+
+  const load = async () => {
+    const { data, error } = await supabase
+      .from("site_settings")
+      .select("*")
+      .eq("key", "hero_video");
+    if (error) setMsg(error.message);
+    const id = data?.[0]?.value ?? "";
+    setSaved(id);
+    return id;
+  };
+
+  useEffect(() => {
+    load().then((id) => id && setLink(`https://youtu.be/${id}`));
+  }, []);
+
+  const save = async (e) => {
+    e.preventDefault();
+    const text = link.trim();
+    const id =
+      text.match(
+        /(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/,
+      )?.[1] ?? (/^[\w-]{11}$/.test(text) ? text : "");
+    if (text && !id) return setMsg("That doesn't look like a YouTube link.");
+
+    const { error } = await supabase
+      .from("site_settings")
+      .update({ value: id })
+      .eq("key", "hero_video");
+    if (error) return setMsg(error.message);
+    setMsg((await load()) === id ? "Saved." : "Not saved. Check the SQL step.");
+  };
+
+  return (
+    <form onSubmit={save} className={`${card} grid gap-4 p-6`}>
+      <label className="grid gap-1.5 text-sm text-white/60">
+        YouTube link (leave empty to remove the video)
+        <input
+          className={input}
+          value={link}
+          onChange={(e) => setLink(e.target.value)}
+          placeholder="https://youtu.be/..."
+        />
+      </label>
+      <button className={`${btn} justify-self-start`}>Save video</button>
+      {msg && (
+        <p role="status" className="text-sm text-white/70">
+          {msg}
+        </p>
+      )}
+      {saved && (
+        <img
+          src={`https://img.youtube.com/vi/${saved}/hqdefault.jpg`}
+          alt="Current video thumbnail"
+          className="max-w-xs rounded-lg"
+        />
+      )}
+    </form>
+  );
+}
+
 export default function AdminPage() {
   const [ok, setOk] = useState(false);
   const [tab, setTab] = useState("job_openings");
@@ -391,7 +457,11 @@ export default function AdminPage() {
       <main className="min-w-0 flex-1 p-5 md:p-10">
         <div className="mx-auto max-w-5xl">
           <h2 className="mb-6 font-serif text-3xl">{TABS[tab].label}</h2>
-          <Panel key={tab} table={tab} />
+          {tab === "hero_video" ? (
+            <HeroVideoPanel />
+          ) : (
+            <Panel key={tab} table={tab} />
+          )}
         </div>
       </main>
     </div>

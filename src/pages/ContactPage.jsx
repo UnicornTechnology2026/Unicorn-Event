@@ -720,30 +720,6 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
-
-      {/* FAQ */}
-      <section className="bg-bg px-6 py-15 md:px-10 md:py-20 min-[1201px]:px-25 min-[1201px]:py-25">
-        <Reveal className="mb-14">
-          <SectionLabel>Common Questions</SectionLabel>
-          <h2 className="font-serif text-[clamp(1.8rem,3vw,2.6rem)] font-normal leading-[1.15] text-fg">
-            Frequently Asked <Em>Questions</Em>
-          </h2>
-        </Reveal>
-        <div className="grid grid-cols-1 gap-px border border-line bg-line md:grid-cols-2">
-          {faqs.map((f) => (
-            <Reveal key={f.q} className="h-full">
-              <div className="h-full bg-bg px-10 py-9 transition-colors duration-300 hover:bg-[rgba(230,168,23,0.03)]">
-                <div className="mb-3.5 font-serif text-base font-semibold leading-[1.35] text-fg">
-                  {f.q}
-                </div>
-                <div className="text-[0.875rem] leading-[1.85] text-fg2">
-                  {f.a}
-                </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
     </>
   );
 }
