@@ -194,7 +194,7 @@ export default function Hero() {
               e.stopPropagation();
               setOpen(false);
             }}
-            className="fixed inset-0 z-[9999] flex flex-col items-center justify-center gap-4 bg-black/95 p-4"
+            className="fixed inset-0 z-9999 flex flex-col items-center justify-center gap-4 bg-black/95 p-4"
           >
             <button
               type="button"
