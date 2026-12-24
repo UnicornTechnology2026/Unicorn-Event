@@ -2,13 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import { heroMedia as fallbackMedia } from "../../data/home";
-import { useConsent } from "../../lib/consent";
 import { supabase } from "../../lib/supabase";
-import ConsentEmbed from "../ConsentEmbed";
 
 export default function Hero() {
   const sectionRef = useRef(null);
-  const consent = useConsent();
   const [cursor, setCursor] = useState({ x: 0, y: 0, show: false });
   const [open, setOpen] = useState(false);
   const [videoId, setVideoId] = useState("");
@@ -24,8 +21,8 @@ export default function Hero() {
   const heroMedia = videoId ? { type: "youtube", src: videoId } : fallbackMedia;
   const hasMedia = Boolean(heroMedia.src);
   const isYT = heroMedia.type === "youtube";
-  const canPlay = hasMedia && (!isYT || consent?.embedded);
-  const yt = `https://www.youtube.com/embed/${heroMedia.src}`;
+  const canPlay = hasMedia;
+  const yt = `https://www.youtube-nocookie.com/embed/${heroMedia.src}`;
 
   const onMove = (e) => {
     const r = sectionRef.current.getBoundingClientRect();
@@ -70,21 +67,19 @@ export default function Hero() {
 
       {hasMedia && isYT && (
         <div className="absolute inset-0 z-0 overflow-hidden">
-          <ConsentEmbed label="video" className="h-full">
-            {!open && (
-              <iframe
-                title="Unicorn Events background video"
-                tabIndex={-1}
-                className="pointer-events-none absolute left-1/2 top-1/2 max-w-none -translate-x-1/2 -translate-y-1/2 border-0"
-                style={{
-                  width: "max(100vw, 178vh, 1067px)",
-                  height: "max(100vh, 56.25vw, 600px)",
-                }}
-                src={`${yt}?autoplay=1&mute=1&loop=1&playlist=${heroMedia.src}&controls=0&rel=0&playsinline=1`}
-                allow="autoplay; encrypted-media"
-              />
-            )}
-          </ConsentEmbed>
+          {!open && (
+            <iframe
+              title="Unicorn Events background video"
+              tabIndex={-1}
+              className="pointer-events-none absolute left-1/2 top-1/2 max-w-none -translate-x-1/2 -translate-y-1/2 border-0"
+              style={{
+                width: "max(100vw, 178vh, 1067px)",
+                height: "max(100vh, 56.25vw, 600px)",
+              }}
+              src={`${yt}?autoplay=1&mute=1&loop=1&playlist=${heroMedia.src}&controls=0&rel=0&playsinline=1`}
+              allow="autoplay; encrypted-media"
+            />
+          )}
         </div>
       )}
 
